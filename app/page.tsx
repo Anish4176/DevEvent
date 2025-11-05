@@ -1,5 +1,6 @@
 import EventButton from "@/components/EventButton";
-
+import EventCard from "@/components/EventCard";
+import {events} from "@/lib/constants";
 const Home = () => {
   return (
     <section>
@@ -15,8 +16,8 @@ const Home = () => {
         <h3>Featured Events</h3>
 
         <ul className="events">
-          {[0, 1, 2, 3, 4, 5].map((index) => (
-            <li key={index}>Event {index}</li>
+          {events.map((event) => (
+            <EventCard key={event.title} {...event} />
           ))}
         </ul>
       </div>
